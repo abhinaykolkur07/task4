@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+  background-image:
+    radial-gradient(circle at 1px 1px, #DAD5C6 1px, transparent 0);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+
+::selection { background: #1C2B47; color: #F5F3ED; }
+
+:focus-visible {
+  outline: 2px solid #1C2B47;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---- Signature element: the rubber-stamp grade badge ---- */
+.stamp {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 128px;
+  border-radius: 9999px;
+  border: 3px solid currentColor;
+  transform: rotate(-8deg);
+  font-family: "Fraunces", serif;
+}
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  opacity: 0.5;
+}
+.stamp-pass { color: #2F7A4D; }
+.stamp-fail { color: #B23A2E; }
+.stamp-pending { color: #C08A2E; }
+
+/* ---- Ruled paper card ---- */
+.ruled-card {
+  @apply bg-white border border-paper-line rounded-sm shadow-[0_1px_0_#DAD5C6,0_8px_24px_-16px_rgba(28,43,71,0.35)];
+}
+
+/* ---- Answer bubble (like a real OMR sheet) ---- */
+.bubble {
+  @apply w-6 h-6 rounded-full border-2 border-ink-300 flex items-center justify-center shrink-0 transition-colors;
+}
+.bubble.selected {
+  @apply border-ink bg-ink;
+}
+.bubble-check {
+  @apply w-6 h-6 rounded-sm border-2 border-ink-300 flex items-center justify-center shrink-0 transition-colors;
+}
+.bubble-check.selected {
+  @apply border-ink bg-ink;
+}
+
+/* ---- ticket-style divider (torn edge) ---- */
+.torn-divider {
+  height: 10px;
+  background-image: radial-gradient(circle at 6px 0, transparent 5px, #F5F3ED 5px);
+  background-size: 12px 10px;
+  background-repeat: repeat-x;
+}
+
+.eyebrow {
+  @apply text-[11px] uppercase tracking-[0.18em] text-graphite font-semibold;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.input {
+  @apply w-full bg-white border border-paper-line rounded-sm px-3 py-2 text-sm text-ink placeholder:text-ink-300 focus:border-ink-400 transition-colors;
+}
